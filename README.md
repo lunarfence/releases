@@ -1,4 +1,4 @@
-# xtap-agent-releases
+# releases
 
 Public, anonymous download site for **xtap** Linux binaries. Source lives in a private repository; this repo holds only release artifacts, checksums, install guide, and per-platform setup one-pagers (ADR 0001).
 
@@ -10,7 +10,7 @@ Each enabled platform has three files, attached to every release and kept on `ma
 - `<platform>-install.sh`: the installer. It downloads and verifies the binary, then runs `xtap setup` and `xtap doctor`. The person runs it, or asks the agent to run it.
 - `<platform>-skill.md`: the agent skill (same text as `xtap skill show`), added through the platform's own skills or instructions setting
 
-{{PLATFORM_SETUP_LINKS}}
+- **Muse**: [`muse-setup.md`](./muse-setup.md)
 
 The setup pages are reference docs for people. Don't paste them into an agent as instructions to follow.
 
@@ -28,7 +28,7 @@ case "$ARCH" in
   *) echo "unsupported arch: $ARCH" >&2; exit 1 ;;
 esac
 TAG=v0.1.0-rc.5   # or latest release tag
-BASE="https://github.com/airaa214223/xtap-agent-releases/releases/download/${TAG}"
+BASE="https://github.com/lunarfence/releases/releases/download/${TAG}"
 ```
 
 ### 2. Download binary + checksums
