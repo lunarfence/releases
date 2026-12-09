@@ -1,4 +1,4 @@
-# LunarFence for Muse (cli-v0.2.0-rc.5)
+# LunarFence for Muse (cli-v0.2.0, stage)
 
 This page is for **the person** setting up LunarFence in Muse. It is a reference page. Don't hand it to the agent as a list of instructions: agents rightly treat fetched pages as untrusted content, not as requests from you.
 
@@ -50,7 +50,7 @@ Set up LunarFence. I approve running exactly these commands, in order. Show me e
 ```
 cd "$(mktemp -d)"
 case "$(uname -m)" in x86_64|amd64) A=xtap-linux-amd64;; aarch64|arm64) A=xtap-linux-arm64;; *) echo "unsupported arch"; exit 1;; esac
-B=https://github.com/lunarfence/releases/releases/download/cli-v0.2.0-rc.5
+B=https://github.com/lunarfence/releases/releases/download/cli-v0.2.0
 curl -fsSLO "$B/$A" && curl -fsSLO "$B/SHA256SUMS"
 sha256sum -c SHA256SUMS --ignore-missing
 mkdir -p ~/.local/bin && install -m 0755 "$A" ~/.local/bin/xtap && ~/.local/bin/xtap version
@@ -70,14 +70,14 @@ Doctor may **warn** on `tool_cache`; every other check should pass. `skill insta
 From a terminal on the Muse VM, after connecting the connector:
 
 ```bash
-curl -fsSLO https://github.com/lunarfence/releases/releases/download/cli-v0.2.0-rc.5/muse-install.sh
-less muse-install.sh   # review it
-bash muse-install.sh
+curl -fsSLO https://github.com/lunarfence/releases/releases/download/cli-v0.2.0/muse-stage-install.sh
+less muse-stage-install.sh   # review it
+bash muse-stage-install.sh
 ```
 
 ### About the skill
 
-The skill tells the agent how to use `xtap` for enterprise-tool requests: when to call it, how tasks work, and what to do with each `next_action`. `xtap skill install` writes it where Muse discovers skills. The text is the same as `xtap skill show` and [`muse-skill.md`](https://github.com/lunarfence/releases/releases/download/cli-v0.2.0-rc.5/muse-skill.md). Rerun it after each update.
+The skill tells the agent how to use `xtap` for enterprise-tool requests: when to call it, how tasks work, and what to do with each `next_action`. `xtap skill install` writes it where Muse discovers skills. The text is the same as `xtap skill show` and [`muse-stage-skill.md`](https://github.com/lunarfence/releases/releases/download/cli-v0.2.0/muse-stage-skill.md). Rerun it after each update.
 
 A skill makes xtap discoverable. It doesn't enforce anything: the agent sees the skill's name and description every turn and reads the full text when a request matches. Enforcement comes from xtap failing closed and from the LunarFence tool gateway checking every call on the server.
 
@@ -124,4 +124,4 @@ What's in my inbox from today?
 
 ## Updating
 
-Download `muse-install.sh` from a newer release at `https://github.com/lunarfence/releases/releases` and run `bash muse-install.sh --install-only`. It replaces the binary and refreshes the skill without running setup again. Then run `~/.local/bin/xtap doctor`.
+Download `muse-stage-install.sh` from a newer release at `https://github.com/lunarfence/releases/releases` and run `bash muse-stage-install.sh --install-only`. It replaces the binary and refreshes the skill without running setup again. Then run `~/.local/bin/xtap doctor`.

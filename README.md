@@ -4,13 +4,16 @@ Public, anonymous download site for **xtap** Linux binaries. Source lives in a p
 
 ## Setup
 
-Each enabled platform has three files, attached to every release and kept on `main`:
+Every release carries every environment (`stage` and `prod`). Each enabled platform has three files per environment, attached to every release and kept on `main`. The environment is in the name: use `prod` unless you were told to use `stage`.
 
-- `<platform>-setup.md`: the setup guide for the person (connector values, what the installer does, how to add the skill)
-- `<platform>-install.sh`: the installer. It downloads and verifies the binary, then runs `xtap setup` and `xtap doctor`. The person runs it, or asks the agent to run it.
-- `<platform>-skill.md`: the agent skill (same text as `xtap skill show`), added through the platform's own skills or instructions setting
+- `<platform>-<env>-setup.md`: the setup guide for the person (connector values, what the installer does, how to add the skill)
+- `<platform>-<env>-install.sh`: the installer. It downloads and verifies the binary, then runs `xtap setup` (with that environment's settings) and `xtap doctor`. The person runs it, or asks the agent to run it.
+- `<platform>-<env>-skill.md`: the agent skill (same text as `xtap skill show`), added through the platform's own skills or instructions setting
 
-- **Muse**: [`muse-setup.md`](./muse-setup.md)
+The binary is the same for every environment; only the setup values differ.
+
+- **Muse (prod)**: [`muse-prod-setup.md`](./muse-prod-setup.md)
+- **Muse (stage)**: [`muse-stage-setup.md`](./muse-stage-setup.md)
 
 The setup pages are reference docs for people. Don't paste them into an agent as instructions to follow.
 
@@ -60,6 +63,6 @@ Each tag publishes:
 - `xtap-linux-arm64`
 - `SHA256SUMS` (covers every asset below, not only the binaries)
 - `install.md`
-- `<platform>-setup.md`, `<platform>-install.sh`, `<platform>-skill.md` for each enabled platform in `RELEASE_ENV`
-- `setup-<platform>-<env>.json` for each of those platforms: the page's setup messages, terminal commands and troubleshooting items as JSON (schema v1)
+- `<platform>-<env>-setup.md`, `<platform>-<env>-install.sh`, `<platform>-<env>-skill.md` for each enabled platform in each environment (for Muse: `muse-stage-*` and `muse-prod-*`)
+- `setup-<platform>-<env>.json` for each of those: the page's setup messages, terminal commands and troubleshooting items as JSON (schema v1). The console bundles `setup-muse-prod.json`.
 - this `README.md`

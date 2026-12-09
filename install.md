@@ -54,7 +54,7 @@ xtap setup --platform muse \
 xtap skill show
 ```
 
-Every value comes from the release's setup page (`muse-setup.md`), whose Message 2 has the exact command. `--credential-name`, `--brand`, `--connector-name` and `--console-url` are required on the first setup; later runs reuse the stored values, and setup fails with one usage error naming every missing flag. After setup, the page's Message 3 ("Which apps does LunarFence support?") and Message 4 ("What's in my inbox from today?") get you started.
+Every value comes from the release's setup page for your environment (`muse-prod-setup.md`, or `muse-stage-setup.md` for stage), whose Message 2 has the exact command. `--credential-name`, `--brand`, `--connector-name` and `--console-url` are required on the first setup; later runs reuse the stored values, and setup fails with one usage error naming every missing flag. After setup, the page's Message 3 ("Which apps does LunarFence support?") and Message 4 ("What's in my inbox from today?") get you started.
 
 On Muse, Connect credentials come from the platform helper; do not paste tokens on the command line. Prefer the skill text from `xtap skill show` for the safe task/tool sequence.
 

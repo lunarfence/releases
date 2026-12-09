@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
-# xtap installer for Muse (cli-v0.2.0-rc.5).
+# xtap installer for Muse (cli-v0.2.0, stage).
 #
 # Run by the person setting up LunarFence, on the Muse VM:
-#   bash muse-install.sh                 # install + setup + check
-#   bash muse-install.sh --install-only  # update binary + skill, skip setup
+#   bash muse-stage-install.sh                 # install + setup + check
+#   bash muse-stage-install.sh --install-only  # update binary + skill, skip setup
 #
 # Every value below is public (it ships in the release). No tokens are read,
 # printed, or stored by this script; `xtap setup` gets the Connect credential
 # from the platform itself.
 set -euo pipefail
 
-TAG=cli-v0.2.0-rc.5
+TAG=cli-v0.2.0
 BASE="https://github.com/lunarfence/releases/releases/download/${TAG}"
 XTAP="$HOME/.local/bin/xtap"
 
